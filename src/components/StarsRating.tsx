@@ -3,11 +3,14 @@
 import { Star } from "lucide-react";
 
 interface StarsRatingProps {
-    rating: number;
+    rating?: number | null;
 }
 
 export const StarsRating = ({ rating }: StarsRatingProps) => {
-    const stars = Math.round(rating / 2);
+    const safeRating =
+        typeof rating === "number" && Number.isFinite(rating) ? rating : null;
+
+    const stars = safeRating ? Math.round(safeRating / 2) : 0;
 
     return (
         <div className="flex items-center gap-1">
@@ -22,9 +25,10 @@ export const StarsRating = ({ rating }: StarsRatingProps) => {
                     }
                 />
             ))}
+
             <span className="ml-2 text-sm text-slate-400">
-                {rating.toFixed(1)}
-            </span>
+        {safeRating !== null ? safeRating.toFixed(1) : "—"}
+      </span>
         </div>
     );
 };

@@ -14,9 +14,12 @@ export default function Pagination({ page, totalPages }: PaginationProps) {
     const searchParams = useSearchParams();
 
     const updatePage = (newPage: number) => {
+        if (newPage === page) return;
+
         const params = new URLSearchParams(searchParams.toString());
         params.set("page", newPage.toString());
-        router.push(`/?${params.toString()}`);
+
+        router.replace(`/?${params.toString()}`);
     };
 
     const handlePrev = () => updatePage(Math.max(1, page - 1));
